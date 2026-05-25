@@ -107,5 +107,10 @@ class TransactionController extends Controller
         // dd($customer, $transactions);
         return view('admin.clients.transections.transection', compact('customer', 'transactions'));
     }
-
+public function destroy($id)
+    {
+        $transaction = Transaction::findOrFail($id);
+        $transaction->delete();
+        return redirect()->route('transactions.index')->with('success', 'Transaction deleted successfully.');
+    }
 }
