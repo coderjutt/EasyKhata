@@ -398,5 +398,10 @@ class TransactionController extends Controller
 
         return null;
     }
-
+public function destroy($id)
+    {
+        $transaction = Transaction::findOrFail($id);
+        $transaction->delete();
+        return redirect()->route('transactions.index')->with('success', 'Transaction deleted successfully.');
+    }
 }
